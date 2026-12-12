@@ -1,0 +1,41 @@
+# Retail Loan Portfolio & Credit Risk MIS (SQL + Power BI)
+
+## Executive Summary
+* **Business Problem:** Audited 32,581 raw retail loan records to establish clean portfolio MIS metrics, isolate high-risk borrower segments, and quantify Exposure at Default (EAD).
+* **Key Findings:** Across 29,459 cleaned loans ($282.3M total disbursed), the portfolio carries an overall ~22% default rate and ~$70M in Exposure at Default (~25% of total disbursed value). Risk is heavily concentrated in borrowers with Debt-to-Income (DTI) above 30% (70%+ default rate) and Loan Grades D–G—where Debt Consolidation and Medical loans hit 88%–100% default rates.
+* **Recommendations:** Tighten underwriting caps for applicants above 30% DTI, introduce stricter collateral or risk-based pricing on Grades D–G, and prioritize low-risk Grade A–B acquisition (where default rates stay between 6% and 21%).
+
+---
+
+## Tools & Workflow
+* **SQL (SQLite / DB Browser):** Data quality audit, outlier removal, risk bucketing (`CASE WHEN`), portfolio concentration (`CTEs`), and risk ranking (`SUM() OVER()`, `DENSE_RANK()`).
+* **Power BI Desktop:** Data modelling, custom DAX measures, interactive slicers, and a 2-page executive dashboard reconciled directly against SQL outputs.
+
+---
+
+## Data Quality & Audit (SQL)
+Before building any visuals, the raw dataset (`32,581` rows) was audited and cleaned into a production table (`loans_clean`, `29,459` rows):
+* Removed `5` records with impossible borrower ages (`> 100` years).
+* Removed `2` records with invalid employment lengths (`> 60` years).
+* Filtered out `3,116` records (~9.6%) with missing interest rates to prevent skewed rate averages.
+
+---
+
+## Dashboard Overview
+
+### Page 1: Lending Operations & Portfolio MIS
+*Tracks total loan volume (29.5K), total disbursed ($282.3M), Average Ticket Size ($9.58K), average interest rate (11.01%), loan intent mix, home ownership split, and grade-level summaries with interactive filters.*
+
+![Lending Operations & Portfolio MIS](dashboard_page1_ops.png)
+
+### Page 2: Credit Risk & Default Analytics
+*Tracks Total Defaults (~6K), Default Rate (~22%), Exposure at Default ($70M), Loss % of Portfolio (~25%), DTI risk band performance, and a Loan Intent × Loan Grade default heatmap.*
+
+![Credit Risk & Default Analytics](dashboard_page2_risk.png)
+
+---
+
+## Repository Structure
+* `credit_risk_analysis.sql` — End-to-end SQL scripts for data auditing, cleaning, KPI validation, DTI bucketing, and CTE/Window Function risk ranking.
+* `dashboard_page1_ops.png` — Page 1 (Lending Operations & Portfolio MIS) screenshot.
+* `dashboard_page2_risk.png` — Page 2 (Credit Risk & Default Analytics) screenshot.
